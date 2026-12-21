@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.7 - 2026-12-21
+
+- Update Conc to 0.1.4 to fix a memory leak on Clojure and ClojureScript. Repeatedly chaining from a cached task
+  could keep every completed reader alive for as long as the source remained cached. The same fix releases
+  finished children of long-running tasks and removed entries in gate queues.
+- Fix a JVM race in Conc that could make a task or gate see an empty queue while a live entry was available.
+
 ## 0.11.6 - 2026-10-30
 
 - Update Pathling to 1.0.0, including traversal and replacement fixes on Clojure and ClojureScript.
